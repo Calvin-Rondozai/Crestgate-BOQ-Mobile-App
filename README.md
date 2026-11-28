@@ -149,6 +149,10 @@ Business details and quote defaults can be changed from the app's **Settings** s
 - BOQ numbering prefix and next number
 - Accent and application theme
 
+## Android App
+
+https://github.com/Calvin-Rondozai/Crestgate-BOQ-Mobile-App/releases/download/v1.1.0/Crestgate-BOQ.apk
+
 ## License
 
 This project is licensed under the [Apache License 2.0](LICENSE).
