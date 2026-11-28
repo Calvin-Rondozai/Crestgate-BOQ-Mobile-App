@@ -151,4 +151,4 @@ Business details and quote defaults can be changed from the app's **Settings** s
 
 ## License
 
-See [LICENSE](LICENSE) for the license included with this project.
+This project is licensed under the [Apache License 2.0](LICENSE).
