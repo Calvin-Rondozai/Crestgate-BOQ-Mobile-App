@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Crestgate-BOQ",
+    "slug": "Crestgate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.crestgate.boq",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-status-bar",[
+      "expo-splash-screen", {
+        "image": "./assets/splash-icon.png",
+        "imageWidth": 240,
+        "resizeMode": "contain",
+        "backgroundColor": "#FFFFFF"
+      }]
+    ]
+  }
+}
