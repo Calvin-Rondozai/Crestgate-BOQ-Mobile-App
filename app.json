@@ -7,10 +7,13 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.crestgate.boq",
+      "buildNumber": "1"
     },
     "android": {
       "package": "com.crestgate.boq",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
@@ -21,13 +24,22 @@
     },
     "plugins": [
       "expo-sharing",
-      "expo-status-bar",[
-      "expo-splash-screen", {
-        "image": "./assets/splash-icon.png",
-        "imageWidth": 240,
-        "resizeMode": "contain",
-        "backgroundColor": "#FFFFFF"
-      }]
-    ]
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c8a14d4c-4074-491a-bc14-1ec20a9efee5"
+      }
+    }
   }
 }
