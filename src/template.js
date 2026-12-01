@@ -1,6 +1,6 @@
 // Crestgate Contracting - Bill of Quantities. Matches the supplied sample PDF (Poppins + Lora, paginated, header repeated).
 import { computeQuote, fmt, fmtQty, n } from './calc';
-import LOGO from './logo';
+import LOGO, { LOGO_ASPECT } from './logo';
 import FONTS from './fonts';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -93,7 +93,7 @@ export function buildHtml(q, s, opts = {}) {
   body{font-family:'Poppins',Helvetica,Arial,sans-serif;color:${NAVY};-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .page{position:relative;width:595px;height:841px;overflow:hidden;background:#fff;break-after:page;page-break-after:always;${opts.preview ? 'margin-bottom:10px;' : ''}}
   .page.last{break-after:auto;page-break-after:auto}
-  .logo{position:absolute;left:21px;top:22px;width:261px;height:84.3px;background:url(@@LOGO@@) no-repeat left center/contain}
+  .logo{position:absolute;left:21px;top:${(65 - 261 / LOGO_ASPECT / 2).toFixed(1)}px;width:261px;height:${(261 / LOGO_ASPECT).toFixed(1)}px;background:url(@@LOGO@@) no-repeat left center/contain}
   .crow{position:absolute;right:14px;height:19px;display:flex;align-items:center;white-space:nowrap}
   .crow .t{font-size:9px;font-weight:500;margin-right:8px;color:#1f3a70}
   .ic{display:inline-flex;width:19px;height:19px;border-radius:50%;background:${NAVY};align-items:center;justify-content:center;flex:none}
@@ -107,7 +107,7 @@ export function buildHtml(q, s, opts = {}) {
   .ir{display:flex;align-items:center;height:26.5px;white-space:nowrap}
   .k{display:inline-block;width:70px;flex:none;font-size:6.4px;letter-spacing:1.6px;font-weight:600;color:#7b8499}
   .v{font-size:9px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .wm{position:absolute;left:148px;top:545px;width:300px;height:96.8px;opacity:.06;background:url(@@LOGO@@) no-repeat center/contain}
+  .wm{position:absolute;left:148px;top:${(593 - 300 / LOGO_ASPECT / 2).toFixed(1)}px;width:300px;height:${(300 / LOGO_ASPECT).toFixed(1)}px;opacity:.06;background:url(@@LOGO@@) no-repeat center/contain}
   .tw{position:absolute;left:21px;top:348px;width:553.5px;z-index:1}
   table{width:100%;border-collapse:collapse;table-layout:fixed}
   th{background:linear-gradient(180deg,#1d3b78,#0e2352);color:#fff;font-size:7px;letter-spacing:1.5px;text-align:left;padding:0 6px;height:26.5px;font-weight:600;white-space:nowrap}

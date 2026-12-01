@@ -1,7 +1,9 @@
 import React, { createContext, useContext, useMemo, useState } from 'react';
 import { Modal, View, Text, Pressable, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, S } from './theme';
+import { select, warning, success, error } from './haptics';
 
 const Ctx = createContext(null);
 export const useDialog = () => useContext(Ctx);
@@ -13,10 +15,10 @@ export function DialogProvider({ children }) {
   const insets = useSafeAreaInsets();
   const [d, setD] = useState(null);
   const api = useMemo(() => ({
-    alert: (title, message, buttons) => setD({ kind: 'alert', title, message, buttons: buttons?.length ? buttons : [{ text: 'OK' }] }),
+    alert: (title, message, buttons) => { if (/^(Saved|Backup saved|Restored)$/.test(title)) success(); else if (/^(Could not|Something went)/.test(title)) error(); setD({ kind: 'alert', title, message, buttons: buttons?.length ? buttons : [{ text: 'OK' }] }); },
     sheet: (title, message, buttons) => setD({ kind: 'sheet', title, message, buttons }),
   }), []);
-  const press = (b) => { setD(null); if (b.onPress) setTimeout(b.onPress, 250); };
+  const press = (b) => { if (b.style === 'destructive') warning(); else if (b.style !== 'cancel') select(); setD(null); if (b.onPress) setTimeout(b.onPress, 250); };
   const col = (b) => (b.style === 'destructive' ? C.red : C.blue);
   const weight = (b, n) => (b.style === 'cancel' || n === 1 ? '600' : '400');
 
@@ -27,7 +29,10 @@ export function DialogProvider({ children }) {
         backgroundColor: pressed ? C.line + '66' : 'transparent', borderColor: C.line,
         borderLeftWidth: !vertical && i > 0 ? hair : 0, borderTopWidth: vertical && i > 0 ? hair : 0,
       })}>
-      <Text style={{ color: col(b), fontSize: 17, fontWeight: weight(b, n) }}>{b.text}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        {b.icon ? <Ionicons name={b.icon} size={22} color={col(b)} /> : null}
+        <Text style={{ color: col(b), fontSize: 17, fontWeight: weight(b, n) }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{b.text}</Text>
+      </View>
     </Pressable>
   );
 

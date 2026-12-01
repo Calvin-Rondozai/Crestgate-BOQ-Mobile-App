@@ -4,7 +4,7 @@ export * from './calc';
 
 export const defaultSettings = {
   businessName: 'Crestgate Contracting Pvt Ltd', address: '80 SWK House, Mutare Road, Msasa, Harare', phone: '+263 789 819 187', email: 'crestgate.contracting@gmail.com',
-  currency: 'USD', taxRate: '0', transportPct: '25', prefix: 'CC/BOQ', nextNumber: 1, accent: '#0A84FF', theme: 'dark',
+  currency: 'USD', taxRate: '0', transportPct: '25', prefix: 'CC/BOQ', nextNumber: 1, accent: '#0A84FF', theme: 'dark', haptics: true,
 };
 
 export const loadQuotes = async () => JSON.parse((await AsyncStorage.getItem('quotes')) || '[]').map(migrate);
